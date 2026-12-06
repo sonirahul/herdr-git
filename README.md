@@ -6,11 +6,13 @@ terminal you are in, and has what you would expect from a Git client without lea
 **Install in one line, on any machine that has Herdr:**
 
 ```sh
-git clone <this repository> && cd herdr-git && python3 scripts/install.py install --button
+git clone https://github.com/sonirahul/herdr-git.git && cd herdr-git && python3 scripts/install.py install --button
 ```
 
+(The repository is private: on the other machine, sign in to GitHub first, for example with `gh auth login`.)
+
 Then switch to the new layout (`herdr-app do layout.switch '{"name":"main-git"}'`, or `ctrl-shift-l`) and click **Git** in the
-tab bar. No repository URL yet? Copy this folder (or the zip) to the other laptop and run the same command there.
+tab bar. No GitHub access there? Copy this folder (or the zip) to the other laptop and run the same install command.
 
 ## What you get
 
