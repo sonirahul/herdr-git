@@ -112,6 +112,8 @@ picking a commit folds them into thin strips and gives the room to Before / Afte
 all four at any width: the columns shrink to fit rather than refusing. Drag any strip to resize; the `×` on Before / After
 closes it.
 
+<img src="assets/screenshots/commit-panel.png" alt="Refs and graph folded into thin strips on the left; the file viewer and the changes panel share the window" width="100%">
+
 ## Requirements
 
 - The **Herdr desktop app** (built and tested with **0.1.20**) on **macOS**. Not tried on Linux; not Windows (it uses `sh` and `perl`).
