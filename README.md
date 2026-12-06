@@ -59,6 +59,8 @@ fails. Prefer to wire it yourself? [`docs/add-to-a-layout.md`](docs/add-to-a-lay
 
 <img src="assets/screenshots/graph.png" alt="Commit graph with refs sidebar" width="100%">
 
+<img src="assets/screenshots/menu-local-branch.png" alt="Right-click menu on the checked-out branch: pull, push, reset, revert, edit message, drop, move, tags" width="49%"> <img src="assets/screenshots/menu-remote-branch.png" alt="Right-click menu on a remote branch: merge into main, create worktree, cherry-pick, rebase, delete" width="49%">
+
 - **Coloured lanes** with curved joins, branch / tag / remote labels, merge commits muted, stashes as dashed nodes.
 - **Refs on the left:** local branches (with `↑ ↓` against upstream), each remote with its branches, stashes, tags and
   worktrees. Double-click a branch to check it out; the `⋮` on a remote fetches, edits, hides or solos it.
@@ -73,6 +75,8 @@ fails. Prefer to wire it yourself? [`docs/add-to-a-layout.md`](docs/add-to-a-lay
 ### Read every change
 
 <img src="assets/screenshots/diff-split.png" alt="Split diff with the changed characters highlighted, blame, history and the toolbar" width="100%">
+
+<img src="assets/screenshots/diff-hunks.png" alt="The same change as hunks only, split view" width="49%"> <img src="assets/screenshots/diff-inline.png" alt="The same change inline, with the change strip beside the scrollbar" width="49%">
 
 - **Before / After, side by side**, with the exact changed characters highlighted inside each changed line.
 - A toolbar around every diff: **Edit** in your editor, **File** (the whole file with changes marked) or **Diff**, **Blame**,
