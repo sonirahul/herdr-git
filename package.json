@@ -1,0 +1,12 @@
+{
+  "name": "herdr-git",
+  "version": "0.1.0",
+  "description": "A full Git client panel for the Herdr desktop app: graph, branches, stashes, worktrees, staging and commit, a file viewer with blame, history and an overview strip, and Ask AI on selected code.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "install-mod": "python3 scripts/install.py install --button",
+    "uninstall-mod": "python3 scripts/install.py uninstall"
+  }
+}
