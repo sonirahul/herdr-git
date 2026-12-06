@@ -1,4 +1,4 @@
-import { planColumns, COL, STRIP } from "../mods/git-graph/plan.js";
+import { planColumns, COL, STRIP } from "../mod/mods/git-graph/plan.js";
 let n = 0, bad = 0; const ok = (name, c, note = "") => { n++; if (!c) { bad++; console.log("FAIL", name, note); } };
 const shown = (p) => Object.entries(p.show).filter(([, v]) => v).map(([k]) => k).join("+");
 for (const W of [300, 420, 520, 640, 760, 900, 1000, 1100, 1288, 1440, 1800, 2400])

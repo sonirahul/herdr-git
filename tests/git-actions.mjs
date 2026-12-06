@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process"; import { promisify } from "node:util"; import fs from "node:fs";
-import * as G from "../mods/git-graph/git.js";
-import { executeAction } from "../mods/git-graph/execute.js";
+import * as G from "../mod/mods/git-graph/git.js";
+import { executeAction } from "../mod/mods/git-graph/execute.js";
 const ex = promisify(execFile);
 const exec = async (p, a, o) => { try { const r = await ex(p, a, { cwd: o.cwd }); return { code: 0, stdout: r.stdout, stderr: r.stderr }; } catch (e) { return { code: e.code, stdout: e.stdout ?? "", stderr: e.stderr ?? "" }; } };
 const W = process.argv[2] + "/work", O = process.argv[2] + "/other";
@@ -110,7 +110,7 @@ for (const [name, t] of [["branch", { kind: "branch", name: "main", commit: cm }
 }
 
 // ---- NEW: interactive rebase, compare, cloud patch, per-branch view, pins
-import { layoutLanes } from "../mods/git-graph/lanes.js";
+import { layoutLanes } from "../mod/mods/git-graph/lanes.js";
 await g(W, "checkout", "-q", "main"); await g(W, "reset", "-q", "--hard", "origin/main");
 for (const n of ["r1", "r2", "r3", "r4"]) { fs.writeFileSync(W + "/" + n, n); await g(W, "add", "."); await g(W, "commit", "-qm", n); }
 const base = await g(W, "rev-parse", "HEAD~4");

@@ -1,5 +1,5 @@
-import * as S from "../mods/git-graph/selection.js";
-import { diffRows } from "../mods/git-graph/git.js";
+import * as S from "../mod/mods/git-graph/selection.js";
+import { diffRows } from "../mod/mods/git-graph/git.js";
 let n = 0, bad = 0; const ok = (name, c, note = "") => { n++; if (!c) { bad++; console.log("FAIL", name, note); } };
 // blame
 const blame = `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 1 1 2\nauthor Ann\nauthor-mail <a@x>\nauthor-time 1700000000\nsummary first commit\nfilename f.txt\n\tline one\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 2 2\nauthor Ann\nauthor-time 1700000000\nsummary first commit\nfilename f.txt\n\tline two\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb 3 3 1\nauthor Bob Smith\nauthor-time 1710000000\nsummary fix: it\nfilename f.txt\n\t\ttabbed line\n`;

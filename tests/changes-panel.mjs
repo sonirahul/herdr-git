@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process"; import { promisify } from "node:util"; import fs from "node:fs";
-import * as G from "../mods/git-graph/git.js";
-import { executeAction } from "../mods/git-graph/execute.js";
+import * as G from "../mod/mods/git-graph/git.js";
+import { executeAction } from "../mod/mods/git-graph/execute.js";
 const { changeLists } = G;
 const ex = promisify(execFile);
 const exec = async (p, a, o) => { try { const r = await ex(p, a, { cwd: o.cwd }); return { code: 0, stdout: r.stdout, stderr: r.stderr }; } catch (e) { return { code: e.code, stdout: e.stdout ?? "", stderr: e.stderr ?? "" }; } };

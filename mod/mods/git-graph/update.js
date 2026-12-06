@@ -1,14 +1,14 @@
 // Tells the person when a newer release is out. At most once a day, one GET to
 // GitHub's public releases API: no token, nothing about the person or their
 // repositories. "Stop checking" in the update window turns it off for good, and
-// CHECK = false turns it off before it ever asks.
+// CHECK = false turns it off before it ever asks. It is false: this mod makes no network request of its own.
 import { div } from "gpui-kit";
 import { v_flex, h_flex, TextView } from "gpui-base";
 import { props, shared, setShared, closeOverlay, openOverlay, theme, settings } from "herdr";
 
-export const VERSION = "0.3.3";
+export const VERSION = "0.1.0";
 const CHECK = false;
-const REPO = "rabeeh-ta/herdr-git-graph";
+const REPO = "sonirahul/herdr-git";
 const DAY = 24 * 60 * 60 * 1000;
 export const PROMPT = `Update the git-graph mod from github.com/${REPO}`;
 
@@ -37,7 +37,7 @@ export async function check() {
   if (!CHECK || s.off || Date.now() - (s.checked ?? 0) < DAY) return;
   save({ checked: Date.now() }); // before asking, so the other copies don't ask too
   try {
-    const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: "application/vnd.github+json", "User-Agent": "herdr-git-graph" } });
+    const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: "application/vnd.github+json", "User-Agent": "herdr-git" } });
     if (!r.ok) return;
     const j = await r.json();
     if (typeof j?.tag_name !== "string") return;

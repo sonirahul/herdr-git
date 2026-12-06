@@ -170,7 +170,7 @@ def cmd_install(args):
     if target.exists() and not owned(manifest, target):
         die(f"{target} exists and was not installed by this script (an older copy?): move it away first, nothing was changed")
     (h / "mods").mkdir(exist_ok=True)
-    copy_mod(REPO / "mods" / MOD, target)
+    copy_mod(REPO / "mod" / "mods" / MOD, target)
     if not check(target):
         shutil.rmtree(target)
         die("herdr-app check failed: nothing was changed")

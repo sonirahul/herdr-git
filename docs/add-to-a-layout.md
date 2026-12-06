@@ -3,7 +3,7 @@
 Use this if `scripts/install.py install --button` says it could not find something in your tab bar, or if you want the Git
 panel in a layout of your own. An agent can follow it: *"Read ~/.config/herdr-app/AGENTS.md, then add the mod at this repository."*
 
-1. **The mod.** Copy `mods/git-graph/` into `~/.config/herdr-app/mods/` (not `gpui-kit.d.ts` or `jsconfig.json`: Herdr writes
+1. **The mod.** Copy `mod/mods/git-graph/` into `~/.config/herdr-app/mods/` (not `gpui-kit.d.ts` or `jsconfig.json`: Herdr writes
    those). Check it: `herdr-app check ~/.config/herdr-app/mods/git-graph`. If a mod called `git-graph` already exists, ask
    before replacing it.
 

@@ -1,5 +1,5 @@
-import * as S from "../mods/git-graph/selection.js";
-import { diffRows } from "../mods/git-graph/git.js";
+import * as S from "../mod/mods/git-graph/selection.js";
+import { diffRows } from "../mod/mods/git-graph/git.js";
 let n = 0, bad = 0; const ok = (name, c, note = "") => { n++; if (!c) { bad++; console.log("FAIL", name, note); } };
 const raw = diffRows("@@ -1,4 +1,4 @@\n keep one\n-old two\n-old three\n+new two\n+new three is a much longer line that will wrap around when the column is narrow\n keep four\n");
 const split = []; // same pairing the app does
