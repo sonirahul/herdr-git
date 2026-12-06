@@ -140,6 +140,9 @@ The mod is plain JavaScript for Herdr's runtime, in [`mod/mods/git-graph/`](mod/
 `diffview.js` / `fileviewer.js` / `changes.js` the panels. [`mod/RECIPE.md`](mod/RECIPE.md) describes what it looks like and
 how it behaves in enough detail to rebuild it, including the traps found along the way.
 
+`scripts/make-demo-repo.sh` builds a made-up repository (five authors, branches, merges, tags, a remote, stashes, a worktree and
+uncommitted changes) for screenshots, so none of them need to show real work.
+
 ## Credits and licence
 
 MIT, see [`LICENSE`](LICENSE). It grew out of [herdr-git-graph](https://github.com/rabeeh-ta/herdr-git-graph) by Rabeeh T A

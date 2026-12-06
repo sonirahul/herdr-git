@@ -81,6 +81,8 @@ draggable grip a `Commit` | stash | patch tab area: `Amend previous commit`, a s
 
 ## Built from
 
+To add the finished mod, copy `mods/git-graph/` into `~/.config/herdr-app/mods/` as it is, then follow "Putting it in the window" below. The sections above say what it does and why, so an agent can rebuild or adapt it from nothing.
+
 `mods/git-graph/`, one mod with several roles chosen by `props().role` in `main.js`: the graph (default), `menu`, `dialog`,
 `update` (inert), `settings`, `search`, `rebase`, `ask`. Files: `git.js` (git arguments, parsers, menus and dialogs: pure),
 `execute.js` (runs command lists: argument arrays or `{ args, env, abortOnFail, abortWith, sh }`), `act.js`, `menu.js`,
