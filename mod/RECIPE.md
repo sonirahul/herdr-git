@@ -1,11 +1,11 @@
-# Git
+# Git Graph Studio
 
 A full Git client in a Herdr panel. It follows the repository of the terminal you are in and shows the commit graph with
 refs beside it, the Before / After diff of any file, and the commit's details; click a file in the working tree and you
 stage, commit, stash and rewrite history from the same window. Select code in a diff, right-click, and Ask AI sends it to a
 running agent.
 
-![Git](preview.png)
+![Git Graph Studio](preview.png)
 
 ## Before you add it
 

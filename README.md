@@ -1,6 +1,6 @@
 <div align="center">
 
-# Git for Herdr
+# Git Graph Studio
 
 **A full Git client inside a [Herdr](https://herdr.dev) panel.** Graph, branches, stashes, worktrees, staging and commit,
 a file viewer with blame and history, and **Ask AI** on any code you select.
@@ -9,7 +9,7 @@ a file viewer with blame and history, and **Ask AI** on any code you select.
 [![Herdr desktop app](https://img.shields.io/badge/Herdr-desktop%20app%200.1.20-e8912a?style=for-the-badge&labelColor=000000)](https://herdr.dev)
 [![macOS](https://img.shields.io/badge/macOS-tested-8a8e96?style=for-the-badge&logo=apple&logoColor=white&labelColor=000000)](#requirements)
 
-<img src="assets/screenshots/graph.png" alt="Git for Herdr: refs on the left, the commit graph, toolbar on top" width="900">
+<img src="assets/screenshots/graph.png" alt="Git Graph Studio: refs on the left, the commit graph, toolbar on top" width="900">
 
 </div>
 
