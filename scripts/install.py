@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Install the Git panel (the `git-graph` mod) into a Herdr desktop app, and optionally add a Git button to its tab bar.
 
-  python3 scripts/install.py install [--button]     copy the mod; with --button also build a layout that has the Git button
+  python3 scripts/install.py install [--button]     copy the mod; with --button also build a layout with the Git button
+                                                    (it replaces the stock Changes tab: --keep-changes keeps it)
   python3 scripts/install.py uninstall              remove exactly what install added
   python3 scripts/install.py status                 show what is installed where
 
@@ -86,21 +87,22 @@ def find(node, node_id):
     return None
 
 
-def patch_tabs(js):
-    """Add a Git button beside Files and Changes in the tab bar's code. Returns the new text, or raises ValueError naming what it could not find."""
+def patch_tabs(js, keep_changes=False):
+    """Add a Git button to the tab bar's code, in place of the stock Changes button unless keep_changes. Returns the new text, or raises ValueError naming what it could not find."""
     out = js
     # 1. the panels this tab bar offers
     m = re.search(r'shared\("workspace\.panels"\)\s*\?\?\s*\["files",\s*"changes"\]', out)
     if not m:
         raise ValueError('the list of panels (shared("workspace.panels") ?? ["files", "changes"])')
-    out = out[:m.start()] + '[...(' + m.group(0) + '), "graph"]' + out[m.end():]
+    offered = f'({m.group(0)})' if keep_changes else f'({m.group(0)}).filter((p) => p !== "changes")'
+    out = out[:m.start()] + '[...' + offered + ', "graph"]' + out[m.end():]
     # 2. the button, right after the Changes one
     m = re.search(r'(\n[ \t]*)(\.when\([^\n]*enabled\.includes\("changes"\)[^\n]*panelButton\("changes",[^\n]*\)\)\))', out)
     if not m:
         raise ValueError('the Changes button (panelButton("changes", "Changes", ...))')
     cond = "panelIcons && " if "panelIcons &&" in m.group(2) else ""
     button = f'{m.group(1)}.when({cond}enabled.includes("graph"), el => el.child(panelButton("graph", "Git", "mods/git-graph/icons/graph.svg")))'
-    out = out[:m.end()] + button + out[m.end():]
+    out = (out[:m.end()] + button + out[m.end():]) if keep_changes else (out[:m.start()] + button + out[m.end():])
     # 3. opening Git gives it a share of the window, not a fixed width that could be wider than a small screen
     m = re.search(r'\.on_click\(\(_e, cx\) => this\.choosePanel\(space, on \? null : id, cx\)\)', out)
     if m:
@@ -111,7 +113,7 @@ def patch_tabs(js):
     return out
 
 
-def install_button(h, manifest, version):
+def install_button(h, manifest, version, keep_changes=False):
     layout_path = h / "layouts" / "main.json"
     if not layout_path.exists():
         die(f"no stock layout at {layout_path}: start Herdr once, or add the button by hand (see RECIPE.md)")
@@ -134,7 +136,7 @@ def install_button(h, manifest, version):
     copy_mod(src, dst, rename=(base, clone))
     js = dst / "main.js"
     try:
-        js.write_text(patch_tabs(js.read_text()))
+        js.write_text(patch_tabs(js.read_text(), keep_changes))
     except ValueError as e:
         shutil.rmtree(dst)
         die(f"this Herdr's tab bar is built differently (couldn't find {e}): add the button by hand, see RECIPE.md")
@@ -145,6 +147,8 @@ def install_button(h, manifest, version):
     mj.write_text(json.dumps(meta, indent=2) + "\n")
     # the layout: the clone of the tab bar, a Git panel in the side panel's stack, room for a wide panel
     tabs_node["content"]["mod"] = clone
+    if not keep_changes:   # the Git panel does everything the stock Changes panel does
+        body["children"] = [c for c in body.get("children", []) if c.get("id") != "changes"]
     body.setdefault("children", []).append({"id": "graph", "type": "block", "content": {"mod": MOD}})
     panel["max"] = max(int(panel.get("max", 900)), 4000)
     layout["cloned_from"] = {"name": "main", "version": version}
@@ -174,7 +178,7 @@ def cmd_install(args):
         manifest["paths"].append(str(target))
     say(f"installed the mod at {target}")
     if args.button:
-        install_button(h, manifest, herdr_version())
+        install_button(h, manifest, herdr_version(), args.keep_changes)
     manifest_path(h).write_text(json.dumps(manifest, indent=2) + "\n")
     print()
     if args.button:
@@ -219,7 +223,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     i = sub.add_parser("install")
-    i.add_argument("--button", action="store_true", help="also build a layout with a Git button in the tab bar")
+    i.add_argument("--button", action="store_true", help="also build a layout with a Git button in the tab bar (it replaces the stock Changes tab)")
+    i.add_argument("--keep-changes", action="store_true", help="with --button: keep the stock Changes tab beside Git")
     i.set_defaults(fn=cmd_install)
     sub.add_parser("uninstall").set_defaults(fn=cmd_uninstall)
     sub.add_parser("status").set_defaults(fn=cmd_status)

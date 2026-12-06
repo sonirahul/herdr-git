@@ -284,7 +284,6 @@ export function menuFor(target, ctx) {
       section(item("Stash uncommitted changes…", "stash", { type: "stash" }),
         ctx.latestStash && item(`Pop latest stash (${ctx.latestStash.ref})…`, "stash", { type: "stashPop", ...ctx.latestStash })),
       section(item("Reset uncommitted changes…", "reset", { type: "resetUncommitted" })),
-      section(item("Show in Changes panel", "mods/changes/changes.svg", { type: "showChanges" })),
     ];
   } else if (target.kind === "selection") {
     sections = [section(item("Copy", "copy", { type: "copy", text: target.text }),

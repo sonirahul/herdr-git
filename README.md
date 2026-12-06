@@ -28,7 +28,7 @@ pin a branch. Conflicts are undone automatically, so the repository is never lef
 **Toolbar:** Pull (with a menu: fast-forward if possible / only / rebase), Push (with **force push**, which asks first and
 uses `--force-with-lease`), Branch, Stash, Pop, Commit, Worktree, Search.
 
-**Uncommitted changes**, GitKraken style: unstaged and staged lists (path or tree), stage / unstage a file, a folder or
+**Uncommitted changes**, GitKraken style (so the layout built by `--button` replaces Herdr's stock Changes tab): unstaged and staged lists (path or tree), stage / unstage a file, a folder or
 everything, discard, ignore, stash a folder, and a commit box with summary, description, amend and options.
 
 **File viewer** around every diff: the whole file with changes marked, or the diff (inline or split, hunks or whole
@@ -50,7 +50,8 @@ same way (Cmd+C or right-click). With Claude Code, text you were typing in its i
 
 ```sh
 python3 scripts/install.py install            # just the mod: open it as a pane, or add it to your own layout (RECIPE.md)
-python3 scripts/install.py install --button   # the mod, plus a layout `main-git` with a Git button in the tab bar
+python3 scripts/install.py install --button   # the mod, plus a layout `main-git` whose tab bar has Git instead of Changes
+python3 scripts/install.py install --button --keep-changes   # ... but keep Herdr's own Changes tab too
 python3 scripts/install.py status
 python3 scripts/install.py uninstall          # removes exactly what install added
 ```

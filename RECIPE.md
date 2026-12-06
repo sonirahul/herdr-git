@@ -29,6 +29,9 @@ panel in a layout of your own. An agent can follow it: *"Read ~/.config/herdr-ap
      `this.choosePanel(space, on ? null : id, cx)` becomes
      `{ this.choosePanel(space, on ? null : id, cx); if (id === "graph" && !on) run("layout.resize", { id: "panel", weight: 1.6 }); }`
 
+   To drop the stock Changes tab (the Git panel does all of it): delete the Changes button line, remove `"changes"` from the list in the first edit
+   (`.filter((p) => p !== "changes")`), and delete the `"changes"` block from the `panel-body` stack.
+
    If your tab bar is `tabs` (older Herdr) the same three edits apply; the lines look the same.
 
 4. **Check and switch.** `herdr-app check ~/.config/herdr-app/mods/sheet-tabs-git`, then
