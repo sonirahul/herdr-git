@@ -1103,8 +1103,8 @@ export class Graph {
       .on_mouse_down("left", (e, cx) => this.startDrag(key, e, cx))
       .child(div().w(1).h_full().when(this.drag?.key === key, (e) => e.bg(t.accent)))
       .hover((s) => s.bg(t.border));
-    return h_flex().h(24).flex_none().pr(10).items_center().border_b(1).border_color(t.border).text_size(11).text_color(t.dim)
-      .child(head("Graph", width).pl(PAD)).child(handle("graph")).child(div().flex_1().min_w(0).child("Description"))
+    return h_flex().h(24).flex_none().pr(10).items_center().overflow_hidden().border_b(1).border_color(t.border).text_size(11).text_color(t.dim)
+      .child(head("Graph", width).pl(PAD)).child(handle("graph")).child(div().flex_1().min_w(0).truncate().child("Description"))
       .children(this.trailing().flatMap((k) => [handle(k), head(titles[k], this.cols[k]).when(k === "date", (e) => e.text_right())]));
   }
 
@@ -1166,9 +1166,9 @@ export class Graph {
               .on_click((_e, cx) => { this.diff = null; cx.notify(); }).child("\u2190 Files") : null)))
         .child(viewerToolbar(this, t, { sbs, wrap, room }))
         .when(sbs && inDiff, (e) => e.child(h_flex().h(22).flex_none().border_b(1).border_color(t.border).text_size(11).text_color(t.dim)
-          .child(div().w(hw).flex_none().px(12).text_color(t.ansi1).child("Before"))
+          .child(div().w(hw).flex_none().px(12).truncate().text_color(t.ansi1).child("Before"))
           .child(div().w(1).h_full().flex_none().bg(t.border))
-          .child(div().w(hw).flex_none().px(12).text_color(t.ansi2).child("After"))))
+          .child(div().w(hw).flex_none().px(12).truncate().text_color(t.ansi2).child("After"))))
         .child(v.overlay === "blame" ? blameBody(this, t, mono, DIFF_ROW)
           : v.overlay === "history" ? historyBody(this, t, mono)
           : v.mode === "file" ? (this.dvData?.state === "ready" ? diffBody(this, t, mono, { rows: this.dvData.rows, sbs: false, wrap, room: usable, hw, rowH: DIFF_ROW, tag: "file" })
