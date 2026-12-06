@@ -13,9 +13,9 @@ a file viewer with blame and history, and **Ask AI** on any code you select.
 
 </div>
 
-Think of it as an **open-source, GitKraken-style Git client that lives inside Herdr**: the same kind of graph, refs sidebar,
+Think of it as an **open-source, [GitKraken](https://www.gitkraken.com)-style Git client that lives inside Herdr**: the same kind of graph, refs sidebar,
 side-by-side diffs and right-click history editing, free, MIT-licensed and next to your agents. It is an independent project,
-inspired by GitKraken and not affiliated with or endorsed by Axosoft / GitKraken.
+inspired by [GitKraken](https://www.gitkraken.com) and not affiliated with or endorsed by Axosoft / GitKraken.
 
 It follows the repository of the terminal you are in, so there is nothing to open or point at a folder: switch space and
 the graph switches with you. Everything runs through your own `git`, nothing is uploaded, and every action that can lose
